@@ -106,7 +106,7 @@ const updateTag = async (req, res) => {
         const { id } = req.params;
         console.log(id, 'ID');
         // Kiểm tra xem ID có hợp lệ không
-        if (!mongoose_1.default.Types.ObjectId.isValid(id)) {
+        if (!mongoose_1.default.isValidObjectId(id)) {
             res.status(400).json({
                 success: false,
                 message: 'ID không hợp lệ'

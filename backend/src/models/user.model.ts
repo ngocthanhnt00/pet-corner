@@ -10,11 +10,11 @@ const addressSchema = new Schema({
   isDefault: { type: Boolean, required: false }
 });
 
-const userSchema: Schema<IUser> = new Schema<IUser>(
+const userSchema = new Schema<IUser>(
   {
     googleId: {
       type: String,
-      require: false
+      required: false
     },
     email: {
       type: String,
@@ -35,10 +35,7 @@ const userSchema: Schema<IUser> = new Schema<IUser>(
       type: String,
       default: ''
     },
-    address: {
-      type: [addressSchema],
-      default: []
-    },
+    address: [addressSchema],
     status: {
       type: String,
       default: UserStatus.PENDING
@@ -50,19 +47,16 @@ const userSchema: Schema<IUser> = new Schema<IUser>(
     avatar: {
       type: String
     },
-    cart: {
-      type: [
-        {
-          product: {
-            type: Schema.Types.ObjectId,
-            ref: product,
-            required: true
-          },
-          quantity: { type: Number, default: 1 }
-        }
-      ],
-      default: []
-    },
+    cart: [
+      {
+        product: {
+          type: Schema.Types.ObjectId,
+          ref: product,
+          required: true
+        },
+        quantity: { type: Number, default: 1 }
+      }
+    ],
     reset_password_token: {
       type: String,
       default: ''

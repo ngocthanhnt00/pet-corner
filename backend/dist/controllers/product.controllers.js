@@ -1,33 +1,10 @@
 "use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deleteProduct = exports.getProductOutStock = exports.toggleProductStatus = exports.toggleProduct = exports.getProductRelated = exports.getProductByTagId = exports.getProductActive = exports.uploadProductImage = exports.getProductByCategoryID = exports.getHotProduct = exports.getSaleProduct = exports.getNewProduct = exports.updateProduct = exports.insertProduct = exports.getProductById = exports.getAllProduct = void 0;
-const mongoose_1 = __importStar(require("mongoose"));
+const mongoose_1 = __importDefault(require("mongoose"));
 const ObjectId = mongoose_1.default.Types.ObjectId;
 const product_model_js_1 = __importDefault(require("../models/product.model.js"));
 const product_enum_js_1 = require("../enums/product.enum.js");
@@ -56,7 +33,7 @@ const getAllProduct = async (req, res) => {
         }
         // 2. Lọc theo tag (tag_id)
         if (tag && typeof tag === 'string') {
-            if (!ObjectId.isValid(tag)) {
+            if (!mongoose_1.default.isValidObjectId(tag)) {
                 res.status(400).json({ success: false, message: 'Tag ID không hợp lệ' });
                 return;
             }
@@ -65,7 +42,7 @@ const getAllProduct = async (req, res) => {
                 res.status(404).json({ success: false, message: `Tag với ID ${tag} không tồn tại` });
                 return;
             }
-            query.tag_id = new ObjectId(tag);
+            query.tag_id = tag;
         }
         // 3. Tìm kiếm theo tên sản phẩm (search) với hỗ trợ không dấu
         if (search && typeof search === 'string') {
@@ -74,7 +51,7 @@ const getAllProduct = async (req, res) => {
         }
         // 4. Lọc theo thương hiệu (brand_id)
         if (brand && typeof brand === 'string') {
-            if (!ObjectId.isValid(brand)) {
+            if (!mongoose_1.default.isValidObjectId(brand)) {
                 res.status(400).json({ success: false, message: 'Brand ID không hợp lệ' });
                 return;
             }
@@ -83,11 +60,11 @@ const getAllProduct = async (req, res) => {
                 res.status(404).json({ success: false, message: `Brand với ID ${brand} không tồn tại` });
                 return;
             }
-            query.brand_id = new ObjectId(brand);
+            query.brand_id = brand;
         }
         // 5. Lọc theo danh mục (category_id)
         if (category && typeof category === 'string') {
-            if (!ObjectId.isValid(category)) {
+            if (!mongoose_1.default.isValidObjectId(category)) {
                 res.status(400).json({ success: false, message: 'Category ID không hợp lệ' });
                 return;
             }
@@ -96,7 +73,7 @@ const getAllProduct = async (req, res) => {
                 res.status(404).json({ success: false, message: `Category với ID ${category} không tồn tại` });
                 return;
             }
-            query.category_id = new ObjectId(category);
+            query.category_id = category;
         }
         // 6. Lọc theo khoảng giá (priceMin và priceMax)
         if (priceMin || priceMax) {
@@ -189,7 +166,7 @@ const insertProduct = async (req, res) => {
         }
         console.log(fileData);
         const { name, description, price, category_id, tag_id, brand_id, status } = req.body;
-        if (!mongoose_1.default.Types.ObjectId.isValid(category_id)) {
+        if (!mongoose_1.default.isValidObjectId(category_id)) {
             res.status(400).json({ message: 'Required field' });
             return;
         }
@@ -372,18 +349,15 @@ const getProductByCategoryID = async (req, res) => {
             return;
         }
         // Kiểm tra tính hợp lệ của id
-        if (!ObjectId.isValid(id)) {
+        if (!mongoose_1.default.isValidObjectId(id)) {
             res.status(400).json({
                 success: false,
                 message: 'Invalid category ID format'
             });
             return;
         }
-        // Parse id thành ObjectId
-        const categoryId = new ObjectId(id);
-        console.log('Parsed ObjectId:', categoryId); // Log để kiểm tra
         // Lấy thông tin category để lấy name
-        const category = await category_model_js_1.default.findById(categoryId);
+        const category = await category_model_js_1.default.findById(id);
         if (!category) {
             res.status(404).json({
                 success: false,
@@ -394,7 +368,7 @@ const getProductByCategoryID = async (req, res) => {
         categoryName = category.name || 'category'; // Lấy name của category, mặc định là 'category' nếu không có
         console.log('Category name:', categoryName); // Log để kiểm tra
         // Query sản phẩm
-        const result = await product_model_js_1.default.find({ category_id: categoryId });
+        const result = await product_model_js_1.default.find({ category_id: id });
         console.log('Query result:', result); // Log để kiểm tra
         // Kiểm tra kết quả
         if (!result || result.length === 0) {
@@ -452,18 +426,15 @@ const getProductByTagId = async (req, res) => {
             return;
         }
         // Kiểm tra tính hợp lệ của id
-        if (!ObjectId.isValid(id)) {
+        if (!mongoose_1.default.isValidObjectId(id)) {
             res.status(400).json({
                 success: false,
                 message: 'Invalid Tag ID format'
             });
             return;
         }
-        // Parse id thành ObjectId
-        const tagId = new ObjectId(id);
-        console.log('Parsed ObjectId:', tagId); // Log để kiểm tra
-        // Lấy thông tin category để lấy name
-        const tag = await tag_model_js_1.default.findById(tagId);
+        // Lấy thông tin tag để lấy name
+        const tag = await tag_model_js_1.default.findById(id);
         if (!tag) {
             res.status(404).json({
                 success: false,
@@ -474,7 +445,7 @@ const getProductByTagId = async (req, res) => {
         tagName = tag.tag_name || 'TAG';
         console.log('Category name:', tagName); // Log để kiểm tra
         // Query sản phẩm
-        const result = await product_model_js_1.default.find({ tag_id: tagId });
+        const result = await product_model_js_1.default.find({ tag_id: id });
         console.log('Query result:', result); // Log để kiểm tra
         // Kiểm tra kết quả
         if (!result || result.length === 0) {
@@ -520,14 +491,14 @@ const getProductRelated = async (req, res) => {
         // Tạo điều kiện query cho sản phẩm liên quan
         const queryConditions = [];
         if (category_id)
-            queryConditions.push({ category_id: new mongoose_1.Types.ObjectId(category_id) });
+            queryConditions.push({ category_id: category_id });
         if (tag_id)
-            queryConditions.push({ tag_id: new mongoose_1.Types.ObjectId(tag_id) });
+            queryConditions.push({ tag_id: tag_id });
         console.log(queryConditions, 'SSS1111111111111');
         // Tìm sản phẩm liên quan
         const relatedProducts = await product_model_js_1.default
             .find({
-            _id: { $ne: new mongoose_1.Types.ObjectId(productId) }, // Loại bỏ chính sản phẩm hiện tại
+            _id: { $ne: productId }, // Loại bỏ chính sản phẩm hiện tại
             $and: queryConditions // Tìm sản phẩm có ít nhất một trường khớp
         })
             .find({ status: product_enum_js_1.ProductStatus.AVAILABLE })
