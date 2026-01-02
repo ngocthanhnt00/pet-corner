@@ -236,7 +236,7 @@ exports.getAllBookings = getAllBookings;
 const getOrderByUserId = async (req, res) => {
     try {
         const { userId } = req.query;
-        if (!userId || typeof userId !== 'string' || !mongoose_1.default.Types.ObjectId.isValid(userId)) {
+        if (!userId || typeof userId !== 'string' || !mongoose_1.default.isValidObjectId(userId)) {
             res.status(400).json({ success: false, message: 'Invalid user ID', data: [] });
             return;
         }
@@ -529,14 +529,14 @@ const cancelBooking = async (req, res) => {
             return;
         }
         // Kiểm tra định dạng ObjectId
-        if (!mongoose_1.default.Types.ObjectId.isValid(orderId)) {
+        if (!mongoose_1.default.isValidObjectId(orderId)) {
             res.status(400).json({
                 success: false,
                 message: 'Order ID không hợp lệ'
             });
             return;
         }
-        if (!mongoose_1.default.Types.ObjectId.isValid(orderDetailId)) {
+        if (!mongoose_1.default.isValidObjectId(orderDetailId)) {
             res.status(400).json({
                 success: false,
                 message: 'Order Detail ID không hợp lệ'
@@ -723,7 +723,7 @@ const updateBooking = async (req, res) => {
     try {
         const { orderId, bookingDate, serviceId, petName, petType, fullname, bookingStatus } = req.body;
         // Validate orderId
-        if (!orderId || typeof orderId !== 'string' || !mongoose_1.default.Types.ObjectId.isValid(orderId)) {
+        if (!orderId || typeof orderId !== 'string' || !mongoose_1.default.isValidObjectId(orderId)) {
             console.error('Invalid orderId:', orderId);
             res.status(400).json({
                 success: false,
@@ -768,7 +768,7 @@ const updateBooking = async (req, res) => {
             console.log('Setting booking_date to:', updateOrderDetailFields.booking_date);
         }
         // Handle serviceId
-        if (serviceId && mongoose_1.default.Types.ObjectId.isValid(serviceId)) {
+        if (serviceId && mongoose_1.default.isValidObjectId(serviceId)) {
             updateOrderDetailFields.serviceId = serviceId;
             console.log('Setting serviceId to:', serviceId);
         }
@@ -1061,7 +1061,7 @@ const getBookingDetailsByUserId = async (req, res, next) => {
     try {
         const { userId } = req.query;
         // Kiểm tra userId hợp lệ
-        if (!userId || typeof userId !== 'string' || !mongoose_1.default.Types.ObjectId.isValid(userId)) {
+        if (!userId || typeof userId !== 'string' || !mongoose_1.default.isValidObjectId(userId)) {
             res.status(400).json({
                 success: false,
                 message: 'userId không hợp lệ'

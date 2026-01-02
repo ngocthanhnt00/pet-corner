@@ -253,7 +253,7 @@ export const getOrderByUserId = async (req: Request, res: Response): Promise<voi
   try {
     const { userId } = req.query;
 
-    if (!userId || typeof userId !== 'string' || !mongoose.Types.ObjectId.isValid(userId)) {
+    if (!userId || typeof userId !== 'string' || !mongoose.isValidObjectId(userId)) {
       res.status(400).json({ success: false, message: 'Invalid user ID', data: [] });
       return;
     }
@@ -585,14 +585,14 @@ export const cancelBooking = async (req: Request, res: Response): Promise<void> 
     }
 
     // Kiểm tra định dạng ObjectId
-    if (!mongoose.Types.ObjectId.isValid(orderId)) {
+    if (!mongoose.isValidObjectId(orderId)) {
       res.status(400).json({
         success: false,
         message: 'Order ID không hợp lệ'
       });
       return;
     }
-    if (!mongoose.Types.ObjectId.isValid(orderDetailId)) {
+    if (!mongoose.isValidObjectId(orderDetailId)) {
       res.status(400).json({
         success: false,
         message: 'Order Detail ID không hợp lệ'
@@ -801,7 +801,7 @@ export const updateBooking = async (req: Request, res: Response): Promise<void> 
     const { orderId, bookingDate, serviceId, petName, petType, fullname, bookingStatus } = req.body;
 
     // Validate orderId
-    if (!orderId || typeof orderId !== 'string' || !mongoose.Types.ObjectId.isValid(orderId)) {
+    if (!orderId || typeof orderId !== 'string' || !mongoose.isValidObjectId(orderId)) {
       console.error('Invalid orderId:', orderId);
       res.status(400).json({
         success: false,
@@ -851,7 +851,7 @@ export const updateBooking = async (req: Request, res: Response): Promise<void> 
     }
 
     // Handle serviceId
-    if (serviceId && mongoose.Types.ObjectId.isValid(serviceId)) {
+    if (serviceId && mongoose.isValidObjectId(serviceId)) {
       updateOrderDetailFields.serviceId = serviceId;
       console.log('Setting serviceId to:', serviceId);
     }
@@ -1173,7 +1173,7 @@ export const getBookingDetailsByUserId = async (
     const { userId } = req.query;
 
     // Kiểm tra userId hợp lệ
-    if (!userId || typeof userId !== 'string' || !mongoose.Types.ObjectId.isValid(userId)) {
+    if (!userId || typeof userId !== 'string' || !mongoose.isValidObjectId(userId)) {
       res.status(400).json({
         success: false,
         message: 'userId không hợp lệ'

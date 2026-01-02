@@ -4,11 +4,12 @@ import orderdetail from './orderdetail.model.js';
 import user from './user.model.js';
 import product from './product.model.js';
 
-const rateSchema: Schema<IRating> = new Schema<IRating>(
+// Fixed: Make sure to use string ref names in schema definitions.
+const rateSchema = new Schema<IRating>(
   {
     _id: {
       type: Schema.Types.ObjectId,
-      ref: orderdetail,
+      ref: 'orderdetail',
       required: true
     },
     score: {
@@ -30,10 +31,7 @@ const rateSchema: Schema<IRating> = new Schema<IRating>(
       type: Number,
       default: 0
     },
-    likedBy: {
-      type: [String],
-      default: []
-    }
+    likedBy: [String]
   },
   { timestamps: true, _id: false }
 );

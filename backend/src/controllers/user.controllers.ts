@@ -119,14 +119,10 @@ export const updateCart = async (req: AuthenticatedRequest, res: Response) => {
     console.log(typeof productId, productId, 'productId từ req.body');
     console.log(user.cart, 'Giỏ hàng từ database');
 
-    // Ép productId từ string sang ObjectId
-    const productObjectId = new mongoose.Types.ObjectId(productId);
-
-    // So sánh bằng .equals() để tránh lỗi kiểu dữ liệu
+    // So sánh ObjectId bằng cách chuyển cả hai thành chuỗi
     const alreadyProduct = user.cart.find((item: { product: mongoose.Types.ObjectId; quantity: number }) =>
-      item.product.equals(productObjectId)
+      item.product.toString() === productId.toString()
     );
-
     console.log(alreadyProduct, 'alreadyProduct');
 
     if (alreadyProduct) {
@@ -138,7 +134,7 @@ export const updateCart = async (req: AuthenticatedRequest, res: Response) => {
       console.log('Sản phẩm chưa có trong giỏ hàng, thêm mới');
       const response = await userModel.findByIdAndUpdate(
         _id,
-        { $push: { cart: { product: productObjectId, quantity } } },
+        { $push: { cart: { product: productId, quantity } } },
         { new: true }
       );
       res.status(200).json({ message: 'Thêm sản phẩm vào giỏ hàng thành công', response });
@@ -211,7 +207,7 @@ export const updateUserAddress = async (req: Request, res: Response): Promise<vo
     }
 
     // Kiểm tra id hợp lệ
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+    if (!mongoose.isValidObjectId(id)) {
       res.status(400).json({
         success: false,
         message: 'ID người dùng không hợp lệ!'
@@ -269,7 +265,7 @@ export const deleteUserAddress = async (req: Request, res: Response): Promise<vo
     const { id, index } = req.params;
 
     // Kiểm tra id hợp lệ
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+    if (!mongoose.isValidObjectId(id)) {
       res.status(400).json({
         success: false,
         message: 'ID người dùng không hợp lệ!'
@@ -337,7 +333,7 @@ export const changePassword = async (req: Request, res: Response): Promise<void>
     }
 
     // Kiểm tra id hợp lệ
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+    if (!mongoose.isValidObjectId(id)) {
       res.status(400).json({
         success: false,
         message: 'ID người dùng không hợp lệ!'
@@ -431,7 +427,7 @@ export const setDefaultAddress = async (req: Request, res: Response): Promise<vo
     const { id, index } = req.params;
 
     // Kiểm tra id hợp lệ
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+    if (!mongoose.isValidObjectId(id)) {
       res.status(400).json({
         success: false,
         message: 'ID người dùng không hợp lệ!'

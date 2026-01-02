@@ -427,7 +427,7 @@ export const updateOrderStatus = async (req: Request, res: Response): Promise<vo
     const { status } = req.body;
 
     // Kiểm tra ID hợp lệ
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+    if (!mongoose.isValidObjectId(id)) {
       res.status(400).json({ success: false, message: 'ID không hợp lệ' });
       return;
     }
@@ -499,7 +499,7 @@ export const updatePaymentStatus = async (req: Request, res: Response): Promise<
     const { payment_status } = req.body;
 
     // Kiểm tra xem ID có hợp lệ không
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+    if (!mongoose.isValidObjectId(id)) {
       res.status(400).json({
         success: false,
         message: 'ID không hợp lệ'
@@ -540,11 +540,11 @@ export const cancelServiceBooking = async (req: Request, res: Response): Promise
     const { orderId, orderDetailId } = req.body;
 
     // 1. Kiểm tra đầu vào
-    if (!orderId || !mongoose.Types.ObjectId.isValid(orderId)) {
+    if (!orderId || !mongoose.isValidObjectId(orderId)) {
       res.status(400).json({ success: false, message: 'Order ID không hợp lệ' });
       return;
     }
-    if (!orderDetailId || !mongoose.Types.ObjectId.isValid(orderDetailId)) {
+    if (!orderDetailId || !mongoose.isValidObjectId(orderDetailId)) {
       res.status(400).json({ success: false, message: 'Order Detail ID không hợp lệ' });
       return;
     }

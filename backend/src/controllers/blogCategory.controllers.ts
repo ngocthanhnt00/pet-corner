@@ -85,7 +85,7 @@ export const updateBlogCategory = async (req: Request, res: Response): Promise<v
     console.log(id, 'ID');
 
     // Kiểm tra xem ID có hợp lệ không
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+    if (!mongoose.isValidObjectId(id)) {
       res.status(400).json({
         success: false,
         message: 'ID không hợp lệ'

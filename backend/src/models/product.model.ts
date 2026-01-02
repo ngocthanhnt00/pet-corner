@@ -5,7 +5,7 @@ import { IProduct } from '../interfaces/product.interface.js';
 import brand from './brand.model.js';
 import tag from './tag.model.js';
 
-const productSchema: Schema<IProduct> = new Schema<IProduct>(
+const productSchema = new Schema<IProduct>(
   {
     name: {
       type: String,
@@ -25,10 +25,7 @@ const productSchema: Schema<IProduct> = new Schema<IProduct>(
       autoPopulate: true,
       required: [true, 'category_id is required']
     },
-    image_url: {
-      type: [String],
-      default: []
-    },
+    image_url: [String],
     brand_id: {
       type: Schema.Types.ObjectId,
       ref: brand,

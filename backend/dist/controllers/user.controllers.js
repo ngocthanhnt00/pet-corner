@@ -120,10 +120,8 @@ const updateCart = async (req, res) => {
         }
         console.log(typeof productId, productId, 'productId từ req.body');
         console.log(user.cart, 'Giỏ hàng từ database');
-        // Ép productId từ string sang ObjectId
-        const productObjectId = new mongoose_1.default.Types.ObjectId(productId);
-        // So sánh bằng .equals() để tránh lỗi kiểu dữ liệu
-        const alreadyProduct = user.cart.find((item) => item.product.equals(productObjectId));
+        // So sánh ObjectId bằng cách chuyển cả hai thành chuỗi
+        const alreadyProduct = user.cart.find((item) => item.product.toString() === productId.toString());
         console.log(alreadyProduct, 'alreadyProduct');
         if (alreadyProduct) {
             console.log('Đã tìm thấy sản phẩm trong giỏ hàng, cập nhật số lượng');
@@ -133,7 +131,7 @@ const updateCart = async (req, res) => {
         }
         else {
             console.log('Sản phẩm chưa có trong giỏ hàng, thêm mới');
-            const response = await user_model_js_1.default.findByIdAndUpdate(_id, { $push: { cart: { product: productObjectId, quantity } } }, { new: true });
+            const response = await user_model_js_1.default.findByIdAndUpdate(_id, { $push: { cart: { product: productId, quantity } } }, { new: true });
             res.status(200).json({ message: 'Thêm sản phẩm vào giỏ hàng thành công', response });
         }
     }
@@ -198,7 +196,7 @@ const updateUserAddress = async (req, res) => {
             return;
         }
         // Kiểm tra id hợp lệ
-        if (!mongoose_1.default.Types.ObjectId.isValid(id)) {
+        if (!mongoose_1.default.isValidObjectId(id)) {
             res.status(400).json({
                 success: false,
                 message: 'ID người dùng không hợp lệ!'
@@ -252,7 +250,7 @@ const deleteUserAddress = async (req, res) => {
     try {
         const { id, index } = req.params;
         // Kiểm tra id hợp lệ
-        if (!mongoose_1.default.Types.ObjectId.isValid(id)) {
+        if (!mongoose_1.default.isValidObjectId(id)) {
             res.status(400).json({
                 success: false,
                 message: 'ID người dùng không hợp lệ!'
@@ -315,7 +313,7 @@ const changePassword = async (req, res) => {
             return;
         }
         // Kiểm tra id hợp lệ
-        if (!mongoose_1.default.Types.ObjectId.isValid(id)) {
+        if (!mongoose_1.default.isValidObjectId(id)) {
             res.status(400).json({
                 success: false,
                 message: 'ID người dùng không hợp lệ!'
@@ -404,7 +402,7 @@ const setDefaultAddress = async (req, res) => {
     try {
         const { id, index } = req.params;
         // Kiểm tra id hợp lệ
-        if (!mongoose_1.default.Types.ObjectId.isValid(id)) {
+        if (!mongoose_1.default.isValidObjectId(id)) {
             res.status(400).json({
                 success: false,
                 message: 'ID người dùng không hợp lệ!'

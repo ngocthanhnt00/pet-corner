@@ -66,16 +66,13 @@ export const getRatingByProductId = async (req: Request, res: Response): Promise
     const { id: productId } = req.params; // Lấy productId từ URL params
 
     // Kiểm tra tính hợp lệ của productId
-    if (!productId || !mongoose.Types.ObjectId.isValid(productId)) {
+    if (!productId || !mongoose.isValidObjectId(productId)) {
       res.status(400).json({ success: false, message: 'Invalid productId' });
       return;
     }
 
-    // Parse productId thành ObjectId
-    const productObjectId = new mongoose.Types.ObjectId(productId);
-
     // Tìm tất cả các orderDetail có productId này
-    const orderDetails = await orderDetailModel.find({ productId: productObjectId }).select('_id');
+    const orderDetails = await orderDetailModel.find({ productId: productId }).select('_id');
 
     if (!orderDetails || orderDetails.length === 0) {
       res.status(404).json({ success: false, message: 'No order details found for this product' });
@@ -148,7 +145,7 @@ export const likeRating = async (req: CustomRequest, res: Response): Promise<voi
     }
 
     // Kiểm tra tính hợp lệ của ratingId
-    if (!mongoose.Types.ObjectId.isValid(ratingId)) {
+    if (!mongoose.isValidObjectId(ratingId)) {
       res.status(400).json({ success: false, message: 'Invalid ratingId' });
       return;
     }

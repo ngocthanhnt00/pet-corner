@@ -99,7 +99,7 @@ export const updateBrand = async (req: Request, res: Response): Promise<void> =>
     console.log(id, 'ID');
 
     // Kiểm tra xem ID có hợp lệ không
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+    if (!mongoose.isValidObjectId(id)) {
       res.status(400).json({
         success: false,
         message: 'ID không hợp lệ'

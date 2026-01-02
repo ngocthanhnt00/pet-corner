@@ -36,7 +36,7 @@ export const getAllProduct = async (req: Request, res: Response): Promise<void> 
 
     // 2. Lọc theo tag (tag_id)
     if (tag && typeof tag === 'string') {
-      if (!ObjectId.isValid(tag)) {
+      if (!mongoose.isValidObjectId(tag)) {
         res.status(400).json({ success: false, message: 'Tag ID không hợp lệ' });
         return;
       }
@@ -45,7 +45,7 @@ export const getAllProduct = async (req: Request, res: Response): Promise<void> 
         res.status(404).json({ success: false, message: `Tag với ID ${tag} không tồn tại` });
         return;
       }
-      query.tag_id = new ObjectId(tag);
+      query.tag_id = tag;
     }
 
     // 3. Tìm kiếm theo tên sản phẩm (search) với hỗ trợ không dấu
@@ -56,7 +56,7 @@ export const getAllProduct = async (req: Request, res: Response): Promise<void> 
 
     // 4. Lọc theo thương hiệu (brand_id)
     if (brand && typeof brand === 'string') {
-      if (!ObjectId.isValid(brand)) {
+      if (!mongoose.isValidObjectId(brand)) {
         res.status(400).json({ success: false, message: 'Brand ID không hợp lệ' });
         return;
       }
@@ -65,12 +65,12 @@ export const getAllProduct = async (req: Request, res: Response): Promise<void> 
         res.status(404).json({ success: false, message: `Brand với ID ${brand} không tồn tại` });
         return;
       }
-      query.brand_id = new ObjectId(brand);
+      query.brand_id = brand;
     }
 
     // 5. Lọc theo danh mục (category_id)
     if (category && typeof category === 'string') {
-      if (!ObjectId.isValid(category)) {
+      if (!mongoose.isValidObjectId(category)) {
         res.status(400).json({ success: false, message: 'Category ID không hợp lệ' });
         return;
       }
@@ -79,7 +79,7 @@ export const getAllProduct = async (req: Request, res: Response): Promise<void> 
         res.status(404).json({ success: false, message: `Category với ID ${category} không tồn tại` });
         return;
       }
-      query.category_id = new ObjectId(category);
+      query.category_id = category;
     }
 
     // 6. Lọc theo khoảng giá (priceMin và priceMax)
@@ -174,7 +174,7 @@ export const insertProduct = async (req: Request, res: Response): Promise<void> 
     }
     console.log(fileData);
     const { name, description, price, category_id, tag_id, brand_id, status } = req.body;
-    if (!mongoose.Types.ObjectId.isValid(category_id)) {
+    if (!mongoose.isValidObjectId(category_id)) {
       res.status(400).json({ message: 'Required field' });
       return;
     }
@@ -384,7 +384,7 @@ export const getProductByCategoryID = async (req: Request, res: Response): Promi
     }
 
     // Kiểm tra tính hợp lệ của id
-    if (!ObjectId.isValid(id)) {
+    if (!mongoose.isValidObjectId(id)) {
       res.status(400).json({
         success: false,
         message: 'Invalid category ID format'
@@ -392,12 +392,8 @@ export const getProductByCategoryID = async (req: Request, res: Response): Promi
       return;
     }
 
-    // Parse id thành ObjectId
-    const categoryId = new ObjectId(id);
-    console.log('Parsed ObjectId:', categoryId); // Log để kiểm tra
-
     // Lấy thông tin category để lấy name
-    const category = await categoryModel.findById(categoryId);
+    const category = await categoryModel.findById(id);
     if (!category) {
       res.status(404).json({
         success: false,
@@ -410,7 +406,7 @@ export const getProductByCategoryID = async (req: Request, res: Response): Promi
     console.log('Category name:', categoryName); // Log để kiểm tra
 
     // Query sản phẩm
-    const result = await productModel.find({ category_id: categoryId });
+    const result = await productModel.find({ category_id: id });
     console.log('Query result:', result); // Log để kiểm tra
 
     // Kiểm tra kết quả
@@ -471,7 +467,7 @@ export const getProductByTagId = async (req: Request, res: Response): Promise<vo
     }
 
     // Kiểm tra tính hợp lệ của id
-    if (!ObjectId.isValid(id)) {
+    if (!mongoose.isValidObjectId(id)) {
       res.status(400).json({
         success: false,
         message: 'Invalid Tag ID format'
@@ -479,12 +475,8 @@ export const getProductByTagId = async (req: Request, res: Response): Promise<vo
       return;
     }
 
-    // Parse id thành ObjectId
-    const tagId = new ObjectId(id);
-    console.log('Parsed ObjectId:', tagId); // Log để kiểm tra
-
-    // Lấy thông tin category để lấy name
-    const tag = await tagModel.findById(tagId);
+    // Lấy thông tin tag để lấy name
+    const tag = await tagModel.findById(id);
     if (!tag) {
       res.status(404).json({
         success: false,
@@ -497,7 +489,7 @@ export const getProductByTagId = async (req: Request, res: Response): Promise<vo
     console.log('Category name:', tagName); // Log để kiểm tra
 
     // Query sản phẩm
-    const result = await productModel.find({ tag_id: tagId });
+    const result = await productModel.find({ tag_id: id });
     console.log('Query result:', result); // Log để kiểm tra
 
     // Kiểm tra kết quả
@@ -547,13 +539,13 @@ export const getProductRelated = async (req: Request, res: Response): Promise<vo
 
     // Tạo điều kiện query cho sản phẩm liên quan
     const queryConditions: any[] = [];
-    if (category_id) queryConditions.push({ category_id: new Types.ObjectId(category_id) });
-    if (tag_id) queryConditions.push({ tag_id: new Types.ObjectId(tag_id) });
+    if (category_id) queryConditions.push({ category_id: category_id });
+    if (tag_id) queryConditions.push({ tag_id: tag_id });
     console.log(queryConditions, 'SSS1111111111111');
     // Tìm sản phẩm liên quan
     const relatedProducts = await productModel
       .find({
-        _id: { $ne: new Types.ObjectId(productId) }, // Loại bỏ chính sản phẩm hiện tại
+        _id: { $ne: productId }, // Loại bỏ chính sản phẩm hiện tại
         $and: queryConditions // Tìm sản phẩm có ít nhất một trường khớp
       })
       .find({ status: ProductStatus.AVAILABLE })
