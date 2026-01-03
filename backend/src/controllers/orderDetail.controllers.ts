@@ -1013,6 +1013,13 @@ export const getOrderById = async (req: Request, res: Response): Promise<void> =
 export const cancelOverdueBookings = () => {
   schedule.scheduleJob('*/1 * * * *', async () => {
     try {
+      // Kiểm tra kết nối MongoDB trước khi query
+      // 0 = disconnected, 1 = connected, 2 = connecting, 3 = disconnecting
+      if (mongoose.connection.readyState !== 1) {
+        console.log('MongoDB chưa kết nối, bỏ qua lần kiểm tra này...');
+        return;
+      }
+
       console.log('Checking for overdue bookings...');
       const now = dayjs().tz('Asia/Ho_Chi_Minh');
 
@@ -1070,9 +1077,6 @@ export const cancelOverdueBookings = () => {
     }
   });
 };
-
-// Khởi động công việc tự động hủy khi file được load
-cancelOverdueBookings();
 
 // tìm số lương lịch hủy
 export const getCancelledBookings = async (req: Request, res: Response): Promise<void> => {

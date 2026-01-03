@@ -25,6 +25,7 @@ import revenueRouter from './routes/revenue.routes.js'; // Import revenue router
 import ngrok from '@ngrok/ngrok'; // Thêm ngrok SDK
 import blogRouter from './routes/blog.routes.js';
 import blogCategoryRouter from './routes/blogCategory.routes.js';
+import { cancelOverdueBookings } from './controllers/orderDetail.controllers.js';
 
 dotenv.config(); // Đọc file .env
 console.log('GOOGLE_CLIENT_ID:', process.env.GOOGLE_CLIENT_ID);
@@ -84,8 +85,11 @@ app.use(errorHandler);
 //   }
 // }
 
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
   console.log(`Server is running on port http://localhost:${PORT}`);
-  connectDB();
+  await connectDB();
+  // Khởi động job sau khi MongoDB đã kết nối
+  cancelOverdueBookings();
+  console.log('Scheduled job cancelOverdueBookings đã được khởi động');
   // startNgrok(); // Khởi động ngrok khi server chạy
 });
