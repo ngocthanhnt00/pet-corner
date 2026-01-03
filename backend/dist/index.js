@@ -29,6 +29,7 @@ const contact_routes_js_1 = __importDefault(require("./routes/contact.routes.js"
 const revenue_routes_js_1 = __importDefault(require("./routes/revenue.routes.js")); // Import revenue router
 const blog_routes_js_1 = __importDefault(require("./routes/blog.routes.js"));
 const blogCategory_routes_js_1 = __importDefault(require("./routes/blogCategory.routes.js"));
+const orderDetail_controllers_js_1 = require("./controllers/orderDetail.controllers.js");
 dotenv_1.default.config(); // Đọc file .env
 console.log('GOOGLE_CLIENT_ID:', process.env.GOOGLE_CLIENT_ID);
 console.log('JWT_SECRET:', process.env.JWT_SECRET);
@@ -79,9 +80,12 @@ app.use(errorHandler_js_1.errorHandler);
 //     console.error('Error creating ngrok tunnel:', error);
 //   }
 // }
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
     console.log(`Server is running on port http://localhost:${PORT}`);
-    (0, db_js_1.connectDB)();
+    await (0, db_js_1.connectDB)();
+    // Khởi động job sau khi MongoDB đã kết nối
+    (0, orderDetail_controllers_js_1.cancelOverdueBookings)();
+    console.log('Scheduled job cancelOverdueBookings đã được khởi động');
     // startNgrok(); // Khởi động ngrok khi server chạy
 });
 //# sourceMappingURL=index.js.map
