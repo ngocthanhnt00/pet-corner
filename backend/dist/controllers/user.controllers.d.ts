@@ -3,6 +3,7 @@ import { IUser } from '../interfaces/user.interface.js';
 interface AuthenticatedRequest extends Request {
     user?: IUser;
 }
+export declare const healthyCheck: (req: Request, res: Response) => Promise<void>;
 export declare const getAllUser: (req: Request, res: Response) => Promise<void>;
 export declare const getUserById: (req: Request, res: Response) => Promise<void>;
 export declare const updateUser: (req: Request, res: Response) => Promise<void>;

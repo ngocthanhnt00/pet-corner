@@ -9,6 +9,7 @@ const user_controllers_js_1 = require("../controllers/user.controllers.js");
 const verifyToken_js_1 = require("../middlewares/verifyToken.js");
 const cloudinary_config_js_1 = __importDefault(require("../config/cloudinary.config.js"));
 // http://localhost:3000/api/v1/users
+userRouter.get('/users/health', user_controllers_js_1.healthyCheck);
 userRouter.get('/users', verifyToken_js_1.verifyToken, user_controllers_js_1.getAllUser);
 userRouter.get('/users/new', verifyToken_js_1.verifyToken, user_controllers_js_1.getNewUsers);
 userRouter.get('/users/loyal', verifyToken_js_1.verifyToken, user_controllers_js_1.getLoyalUsers);
