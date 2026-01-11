@@ -9,7 +9,16 @@ import orderModel from '../models/order.model.js';
 interface AuthenticatedRequest extends Request {
   user?: IUser;
 }
-// lấy hết nè má
+export const healthyCheck = async (req: Request, res: Response): Promise<void> => {
+  try {
+    let now = Date.now();
+    let convertDate = new Date(now).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+
+    res.status(200).json({ success: true,ts: now, convertedDate: convertDate, message: 'User route is healthy' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Internal Server Error' });
+  }
+};
 export const getAllUser = async (req: Request, res: Response) => {
   try {
     const result = await userModel.find().select('-password');
@@ -25,7 +34,6 @@ export const getAllUser = async (req: Request, res: Response) => {
     res.status(500).json({ success: false, message: 'Internal Server Error' });
   }
 };
-// Lấy user theo id nè má
 export const getUserById = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;

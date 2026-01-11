@@ -3,12 +3,22 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getLoyalUsers = exports.setDefaultAddress = exports.getNewUsers = exports.changePassword = exports.deleteUserAddress = exports.updateUserAddress = exports.addUserAddress = exports.updateCart = exports.updateUser = exports.getUserById = exports.getAllUser = void 0;
+exports.getLoyalUsers = exports.setDefaultAddress = exports.getNewUsers = exports.changePassword = exports.deleteUserAddress = exports.updateUserAddress = exports.addUserAddress = exports.updateCart = exports.updateUser = exports.getUserById = exports.getAllUser = exports.healthyCheck = void 0;
 const user_model_js_1 = __importDefault(require("../models/user.model.js"));
 const mongoose_1 = __importDefault(require("mongoose"));
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const order_model_js_1 = __importDefault(require("../models/order.model.js"));
-// lấy hết nè má
+const healthyCheck = async (req, res) => {
+    try {
+        let now = Date.now();
+        let convertDate = new Date(now).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+        res.status(200).json({ success: true, ts: now, convertedDate: convertDate, message: 'User route is healthy' });
+    }
+    catch (error) {
+        res.status(500).json({ success: false, message: 'Internal Server Error' });
+    }
+};
+exports.healthyCheck = healthyCheck;
 const getAllUser = async (req, res) => {
     try {
         const result = await user_model_js_1.default.find().select('-password');
@@ -27,7 +37,6 @@ const getAllUser = async (req, res) => {
     }
 };
 exports.getAllUser = getAllUser;
-// Lấy user theo id nè má
 const getUserById = async (req, res) => {
     try {
         const { id } = req.params;
