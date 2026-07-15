@@ -26,6 +26,7 @@ const productRouter = Router();
 // http://localhost:5000/api/products
 
 productRouter.get('/products', getAllProduct);
+productRouter.get('/products/status/active', getProductActive);
 productRouter.get('/products/:id', getProductById);
 productRouter.get('/newproducts', getNewProduct);
 productRouter.get('/saleproducts', getSaleProduct);
@@ -43,7 +44,6 @@ productRouter.patch(
   uploadProductImage
 );
 productRouter.get('/products/cate/:id', getProductByCategoryID);
-productRouter.get('/products/status/active', getProductActive);
 productRouter.get('/products/tags/:id', getProductByTagId);
 productRouter.get('/products/:id/related', getProductRelated);
 productRouter.delete('/products/:id', verifyToken, requireAdmin, deleteProduct);

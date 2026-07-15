@@ -314,17 +314,19 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
 export const getNewProduct = async (req: Request, res: Response): Promise<void> => {
   try {
     const result = await productModel
-      .find({ status: ProductStatus.AVAILABLE })
-      .sort({ updatedAt: -1 })
+      .find({
+        $or: [{ status: ProductStatus.AVAILABLE }, { status: { $exists: false } }, { status: null }]
+      })
+      .sort({ createdAt: -1, updatedAt: -1 })
       .limit(10)
       .populate('category_id')
       .populate('brand_id');
 
-    if (!result || result.length === 0) {
-      res.status(404).json({ success: false, message: 'Không tìm thấy sản phẩm mới' });
-      return;
-    }
-    res.status(200).json({ success: true, message: 'Lấy sản phẩm mới thành công', result });
+    res.status(200).json({
+      success: true,
+      message: result.length > 0 ? 'Lấy sản phẩm mới thành công' : 'Chưa có sản phẩm mới',
+      result
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Lỗi khi lấy sản phẩm mới', error });
   }
@@ -333,15 +335,19 @@ export const getNewProduct = async (req: Request, res: Response): Promise<void> 
 export const getSaleProduct = async (req: Request, res: Response): Promise<void> => {
   try {
     const result = await productModel
-      .find({ discount: { $gt: 0 }, status: ProductStatus.AVAILABLE })
+      .find({
+        discount: { $gt: 0 },
+        $or: [{ status: ProductStatus.AVAILABLE }, { status: { $exists: false } }, { status: null }]
+      })
       .populate('category_id')
       .populate('brand_id')
       .limit(10);
-    if (!result || result.length === 0) {
-      res.status(404).json({ success: false, message: 'Không tìm thấy sản phẩm giảm giá' });
-      return;
-    }
-    res.status(200).json({ success: true, message: 'Lấy sản phẩm giảm giá thành công', result: result });
+
+    res.status(200).json({
+      success: true,
+      message: result.length > 0 ? 'Lấy sản phẩm giảm giá thành công' : 'Chưa có sản phẩm giảm giá',
+      result
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Lỗi khi lấy sản phẩm giảm giá', error });
   }
@@ -350,18 +356,20 @@ export const getSaleProduct = async (req: Request, res: Response): Promise<void>
 export const getHotProduct = async (req: Request, res: Response): Promise<void> => {
   try {
     const result = await productModel
-      .find({ status: ProductStatus.AVAILABLE })
-      .sort({ quantity_sold: -1 })
+      .find({
+        $or: [{ status: ProductStatus.AVAILABLE }, { status: { $exists: false } }, { status: null }]
+      })
+      .sort({ quantity_sold: -1, createdAt: -1 })
       .limit(10)
       .populate('category_id')
       .populate('brand_id')
       .populate('tag_id');
 
-    if (!result || result.length === 0) {
-      res.status(404).json({ success: false, message: 'Không tìm thấy sản phẩm bán chạy' });
-      return;
-    }
-    res.status(200).json({ success: true, message: 'Lấy sản phẩm bán chạy thành công', result: result });
+    res.status(200).json({
+      success: true,
+      message: result.length > 0 ? 'Lấy sản phẩm bán chạy thành công' : 'Chưa có sản phẩm bán chạy',
+      result
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Lỗi khi lấy sản phẩm bán chạy', error });
   }
