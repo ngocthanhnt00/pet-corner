@@ -15,7 +15,7 @@ cloudinary.config({
 
 // Hàm lấy tên thư mục từ route
 const getFolderFromRoute = (req: Request): string => {
-  const folderActive = ['products', 'categories', 'users', 'orders', 'reviews', 'blogs'];
+  const folderActive = ['products', 'categories', 'users', 'orders', 'reviews', 'blogs', 'banners'];
 
   // Lấy route và làm sạch nó
   const route = req.originalUrl
@@ -48,12 +48,17 @@ const storage = new CloudinaryStorage({
     const folder = getFolderFromRoute(req);
     const publicId = generatePublicId(file.originalname);
 
+    // Banner là ảnh rộng-thấp (kiểu hero banner), không dùng crop vuông như các resource khác
+    const transformation =
+      folder === 'uploads/banners'
+        ? [{ width: 1600, height: 500, crop: 'fill', gravity: 'auto', quality: 'auto' }]
+        : [{ width: 800, height: 800, crop: 'limit', quality: 'auto' }];
+
     return {
       folder: folder, // Thư mục chính (ví dụ: uploads/products)
       public_id: publicId, // Tên file sạch, không gây tạo thư mục con
       allowed_formats: ['jpg', 'png', 'jpeg', 'webp'],
-      // Tùy chọn: thêm transformation nếu cần
-      transformation: [{ width: 800, height: 800, crop: 'limit', quality: 'auto' }]
+      transformation
     };
   }
 });
@@ -73,4 +78,5 @@ const upload = multer({
   }
 });
 
+export { cloudinary };
 export default upload;

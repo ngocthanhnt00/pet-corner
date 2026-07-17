@@ -7,6 +7,7 @@ const serviceSchema: Schema<IService> = new Schema<IService>(
     service_name: { type: String, required: true, default: '' },
     description: { type: String, default: '' },
     duration: { type: Number, required: true, default: 0 },
+    service_price: { type: Number, required: true, default: 0 },
     status: {
       type: String,
       enum: Object.values(ServiceStatus).filter((value) => typeof value === 'string'), // Lấy các giá trị của enum

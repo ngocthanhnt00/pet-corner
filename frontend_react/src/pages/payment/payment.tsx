@@ -164,6 +164,65 @@ const Payment = () => {
       ?.replace(/"/g, "")
       .trim();
 
+    const fetchDeliveryMethods = async () => {
+      try {
+        const deliveryResponse = await deliveryApi.getAllDelivery();
+        const deliveryMethods: Delivery[] = deliveryResponse.data.data || [];
+        setShippingMethods(deliveryMethods);
+
+        // Tính tổng giá trị đơn hàng (subtotal)
+        const subtotal = cartItems.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+
+        // Tìm phương thức miễn phí vận chuyển (delivery_fee === 0)
+        const freeShipping = deliveryMethods.find(
+          (method) => method.delivery_fee === 0
+        );
+
+        // Logic chọn phương thức mặc định
+        if (subtotal >= 200000 && freeShipping) {
+          setSelectedShippingMethod(freeShipping);
+        } else if (deliveryMethods.length > 0) {
+          // Nếu không có phương thức tiêu chuẩn, chọn phương thức đầu tiên không phải miễn phí
+          const firstNonFreeMethod = deliveryMethods.find(
+            (method) => method.delivery_fee > 0
+          );
+          setSelectedShippingMethod(firstNonFreeMethod || deliveryMethods[0]);
+        }
+      } catch (error) {
+        console.error("Failed to fetch delivery methods:", error);
+        message.error(
+          "Không thể tải phương thức vận chuyển. Vui lòng thử lại!"
+        );
+        setShippingMethods([]);
+        setSelectedShippingMethod(null);
+      }
+    };
+
+    const fetchPaymentMethods = async () => {
+      try {
+        const paymentResponse = await paymentTypeApi.getAllPayment();
+        const paymentMethodsData: PaymentType[] =
+          paymentResponse.data.data || [];
+        setPaymentMethods(paymentMethodsData);
+
+        if (paymentMethodsData.length > 0) {
+          setSelectedPayment(paymentMethodsData[0]._id);
+        }
+      } catch (error) {
+        console.error("Failed to fetch payment methods:", error);
+        setPaymentMethods([]);
+        setSelectedPayment("");
+      }
+    };
+
+    // Phương thức vận chuyển/thanh toán không phụ thuộc trạng thái đăng nhập —
+    // khách chưa đăng nhập vẫn phải thấy được để chọn khi thanh toán.
+    fetchDeliveryMethods();
+    fetchPaymentMethods();
+
     if (token && accountID) {
       setIsLoggedIn(true);
 
@@ -196,63 +255,7 @@ const Payment = () => {
         }
       };
 
-      const fetchDeliveryMethods = async () => {
-        try {
-          const deliveryResponse = await deliveryApi.getAllDelivery();
-          const deliveryMethods: Delivery[] = deliveryResponse.data.data || [];
-          setShippingMethods(deliveryMethods);
-
-          // Tính tổng giá trị đơn hàng (subtotal)
-          const subtotal = cartItems.reduce(
-            (sum, item) => sum + item.price * item.quantity,
-            0
-          );
-
-          // Tìm phương thức miễn phí vận chuyển (delivery_fee === 0)
-          const freeShipping = deliveryMethods.find(
-            (method) => method.delivery_fee === 0
-          );
-
-          // Logic chọn phương thức mặc định
-          if (subtotal >= 200000 && freeShipping) {
-            setSelectedShippingMethod(freeShipping);
-          } else if (deliveryMethods.length > 0) {
-            // Nếu không có phương thức tiêu chuẩn, chọn phương thức đầu tiên không phải miễn phí
-            const firstNonFreeMethod = deliveryMethods.find(
-              (method) => method.delivery_fee > 0
-            );
-            setSelectedShippingMethod(firstNonFreeMethod || deliveryMethods[0]);
-          }
-        } catch (error) {
-          console.error("Failed to fetch delivery methods:", error);
-          message.error(
-            "Không thể tải phương thức vận chuyển. Vui lòng thử lại!"
-          );
-          setShippingMethods([]);
-          setSelectedShippingMethod(null);
-        }
-      };
-
-      const fetchPaymentMethods = async () => {
-        try {
-          const paymentResponse = await paymentTypeApi.getAllPayment();
-          const paymentMethodsData: PaymentType[] =
-            paymentResponse.data.data || [];
-          setPaymentMethods(paymentMethodsData);
-
-          if (paymentMethodsData.length > 0) {
-            setSelectedPayment(paymentMethodsData[0]._id);
-          }
-        } catch (error) {
-          console.error("Failed to fetch payment methods:", error);
-          setPaymentMethods([]);
-          setSelectedPayment("");
-        }
-      };
-
       fetchUserData();
-      fetchDeliveryMethods();
-      fetchPaymentMethods();
 
       if (location.state?.reorderItems) {
         setIsReorder(true);
@@ -262,10 +265,6 @@ const Payment = () => {
       setAddresses([]);
       setSelectedAddress(null);
       setCheckedAddressId(null);
-      setShippingMethods([]);
-      setSelectedShippingMethod(null);
-      setPaymentMethods([]);
-      setSelectedPayment("");
     }
   }, [location.state]);
 

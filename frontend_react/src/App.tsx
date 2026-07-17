@@ -19,6 +19,10 @@ import AdminLayout from "./components/layout/AdminLayout";
 import Dashboard from "./admin/dashboard/dashboard";
 import ProductList from "./admin/product/product";
 import CategoryList from "./admin/category/category";
+import BannerList from "./admin/banner/banner";
+import DeliveryList from "./admin/delivery/delivery";
+import PaymentTypeList from "./admin/paymentType/paymentType";
+import DocsPage from "./admin/docs/docs";
 import OrderList from "./admin/order/order";
 import UserList from "./admin/user/user";
 import ServiceList from "./admin/service/service";
@@ -58,6 +62,10 @@ const EMPLOYEE_ALLOWED_PAGES = [
   "/admin/dashboard",
   "/admin/products",
   "/admin/categories",
+  "/admin/banners",
+  "/admin/deliveries",
+  "/admin/payment-types",
+  "/docs",
   "/admin/orders",
   "/admin/services",
   "/admin/brands",
@@ -123,6 +131,9 @@ function App() {
         { path: "revenue", element: <Revenue /> },
         { path: "employees", element: <EmployeeList /> },
         { path: "categories", element: <CategoryList /> },
+        { path: "banners", element: <BannerList /> },
+        { path: "deliveries", element: <DeliveryList /> },
+        { path: "payment-types", element: <PaymentTypeList /> },
         { path: "blogcategories", element: <BlogCategoryList /> },
         { path: "products", element: <ProductList /> },
         { path: "blogs", element: <BlogList /> },
@@ -134,6 +145,14 @@ function App() {
         { path: "users", element: <UserList /> },
         // { path: "settings", element: <SystemSettings /> },
       ],
+    },
+    {
+      path: "/docs",
+      element: (
+        <ProtectedRoute path="/docs">
+          <DocsPage />
+        </ProtectedRoute>
+      ),
     },
     {
       path: "",

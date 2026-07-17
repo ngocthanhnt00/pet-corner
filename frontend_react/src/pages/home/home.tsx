@@ -2,6 +2,7 @@
 import React from "react";
 import { FaUserEdit, FaCalendarAlt } from "react-icons/fa";
 import { Button, Space } from "antd";
+import { LeftOutlined, RightOutlined } from "@ant-design/icons";
 import Slider from "react-slick";
 import { useState, useEffect, useRef } from "react";
 import SaleProduct from "../../components/saleproduct";
@@ -14,8 +15,29 @@ import ENV_VARS from "../../../config";
 import productsApi from "../../api/productsApi";
 import categoryApi from "../../api/categoryApi";
 import BlogApi from "../../api/blogApi";
+import bannerApi from "../../api/bannerApi";
 import parse from "html-react-parser";
 import { Link } from "react-router-dom";
+
+const BannerPrevArrow = ({ onClick }: any) => (
+  <button
+    onClick={onClick}
+    aria-label="Banner trước"
+    className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-black/60 sm:left-4 sm:h-11 sm:w-11"
+  >
+    <LeftOutlined />
+  </button>
+);
+
+const BannerNextArrow = ({ onClick }: any) => (
+  <button
+    onClick={onClick}
+    aria-label="Banner tiếp theo"
+    className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-black/60 sm:right-4 sm:h-11 sm:w-11"
+  >
+    <RightOutlined />
+  </button>
+);
 
 export default function Home() {
   const [newProduct, setNewProduct] = useState([]);
@@ -29,13 +51,7 @@ export default function Home() {
     []
   );
 
-  const images = [
-    "/images/banners/1.png",
-    "/images/banners/2.png",
-    "/images/banners/3.png",
-    "/images/banners/4.png",
-    "/images/banners/5.png",
-  ];
+  const [banners, setBanners] = useState<any[]>([]);
 
   const sliderRef = useRef<any>(null); // Ref cho Slider
 
@@ -62,6 +78,10 @@ export default function Home() {
         const blogResponse = await BlogApi.getBlogActive();
         const blogData = await blogResponse.data.data;
         setBlogs(blogData || []);
+
+        const bannerResponse = await bannerApi.getActive();
+        const bannerData = bannerResponse.data.data;
+        setBanners(bannerData || []);
       } catch (error) {
         console.error("Error fetching products:", error);
         setCategories([]);
@@ -107,7 +127,9 @@ export default function Home() {
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 2000,
-    arrows: false,
+    arrows: banners.length > 1,
+    prevArrow: <BannerPrevArrow />,
+    nextArrow: <BannerNextArrow />,
     fade: true,
     // Tùy chỉnh style cho dots
     appendDots: (dots) => (
@@ -123,19 +145,38 @@ export default function Home() {
   return (
     <>
       {/* Banner */}
-      <div className="mt-4 px-4 sm:px-[40px] lg:px-[154px]">
-        <Slider ref={sliderRef} {...settings}>
-          {images.map((image, index) => (
-            <div key={index} className="relative">
-              <img
-                src={image}
-                alt={`Banner ${index + 1}`}
-                className="w-full object-cover"
-              />
-            </div>
-          ))}
-        </Slider>
-      </div>
+      {banners.length > 0 && (
+        <div className="mt-4 px-4 sm:px-[40px] lg:px-[154px]">
+          <Slider ref={sliderRef} {...settings}>
+            {banners.map((banner, index) => {
+              const slide = (
+                <div
+                  key={banner._id || index}
+                  className="relative h-[160px] w-full overflow-hidden rounded-lg sm:h-[260px] md:h-[360px] lg:h-[420px]"
+                >
+                  <img
+                    src={banner.image_url}
+                    alt={banner.title || `Banner ${index + 1}`}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </div>
+              );
+              return banner.link_url ? (
+                <a
+                  key={banner._id || index}
+                  href={banner.link_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {slide}
+                </a>
+              ) : (
+                slide
+              );
+            })}
+          </Slider>
+        </div>
+      )}
 
       {/* Sản phẩm mới */}
       <div className="relative mt-[30px] rounded-lg p-6 px-4 sm:px-[40px] lg:px-[154px]">
@@ -220,20 +261,24 @@ export default function Home() {
             <div className="grid gap-4 lg:grid-cols-12 lg:gap-6 xl:gap-8">
               {/* Main Article Image */}
               <div className="lg:col-span-6">
-                <div className="relative h-[200px] w-full overflow-hidden rounded-lg sm:h-[250px] md:h-[300px]">
-                  <img
-                    src={blogs[0].image_url || "/images/brands/concho.png"} // Dữ liệu động từ API
-                    alt={blogs[0].title}
-                    className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                  />
-                </div>
+                <Link to={`/blogs/${blogs[0]._id}`}>
+                  <div className="relative h-[200px] w-full overflow-hidden rounded-lg sm:h-[250px] md:h-[300px]">
+                    <img
+                      src={blogs[0].image_url || "/images/brands/concho.png"} // Dữ liệu động từ API
+                      alt={blogs[0].title}
+                      className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                    />
+                  </div>
+                </Link>
               </div>
 
               {/* Main Article Content */}
               <div className="flex flex-col lg:col-span-6">
-                <h4 className="mb-2 text-base font-bold leading-tight sm:text-lg md:text-xl">
-                  {blogs[0].title}
-                </h4>
+                <Link to={`/blogs/${blogs[0]._id}`}>
+                  <h4 className="mb-2 text-base font-bold leading-tight transition-colors hover:text-[#22A6DF] sm:text-lg md:text-xl">
+                    {blogs[0].title}
+                  </h4>
+                </Link>
 
                 <div className="mb-3 flex flex-wrap gap-3 text-xs text-gray-500 sm:text-sm">
                   <span className="flex items-center gap-2">

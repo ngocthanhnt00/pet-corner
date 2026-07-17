@@ -161,6 +161,18 @@ export default function DetailProduct() {
     return <div>Không tìm thấy sản phẩm. Vui lòng kiểm tra lại.</div>;
 
   const handleImageClick = (image) => setSelectedImage(image);
+  const handlePrevImage = () => {
+    const images = product.image_url;
+    const currentIndex = images.indexOf(selectedImage || images[0]);
+    const prevIndex = (currentIndex - 1 + images.length) % images.length;
+    setSelectedImage(images[prevIndex]);
+  };
+  const handleNextImage = () => {
+    const images = product.image_url;
+    const currentIndex = images.indexOf(selectedImage || images[0]);
+    const nextIndex = (currentIndex + 1) % images.length;
+    setSelectedImage(images[nextIndex]);
+  };
   const handleChange = (event) => {
     const value = event.target.value;
     if (/^\d+$/.test(value)) {
@@ -310,6 +322,24 @@ export default function DetailProduct() {
                     maskClassName: "custom-preview-mask",
                   }}
                 />
+                {product.image_url.length > 1 && (
+                  <>
+                    <button
+                      onClick={handlePrevImage}
+                      aria-label="Ảnh trước"
+                      className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-black/60"
+                    >
+                      <FaChevronLeft />
+                    </button>
+                    <button
+                      onClick={handleNextImage}
+                      aria-label="Ảnh tiếp theo"
+                      className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-black/60"
+                    >
+                      <FaChevronRight />
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </div>

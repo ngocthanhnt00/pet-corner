@@ -5,6 +5,9 @@
 	"type": "commonjs",
 	"scripts": {
 		"dev": "nodemon --exec tsx src/index.ts",
+		"seed:banners": "tsx src/scripts/seedBanners.ts",
+		"seed:deliveries": "tsx src/scripts/seedDeliveries.ts",
+		"seed:payment-types": "tsx src/scripts/seedPaymentTypes.ts",
 		"build": "rimraf ./dist && tsc && tsc-alias",
 		"start": "node dist/index.js",
 		"lint": "eslint .",

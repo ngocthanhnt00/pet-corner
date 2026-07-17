@@ -1,15 +1,12 @@
-import request from 'request';
-import moment from 'moment';
 import dotenv from 'dotenv';
-import qs from 'qs';
-import crypto from 'crypto';
 import { Router } from 'express';
-import { createPayment } from '../controllers/payment.controllers';
+import { createPayment, verifyPaymentReturn } from '../controllers/payment.controllers.js';
 
 dotenv.config();
 
 const paymentRouter = Router();
 
 paymentRouter.post('/create_payment', createPayment);
+paymentRouter.get('/verify_payment', verifyPaymentReturn);
 
 export default paymentRouter;

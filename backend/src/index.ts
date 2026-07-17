@@ -25,6 +25,7 @@ import revenueRouter from './routes/revenue.routes.js'; // Import revenue router
 import ngrok from '@ngrok/ngrok'; // Thêm ngrok SDK
 import blogRouter from './routes/blog.routes.js';
 import blogCategoryRouter from './routes/blogCategory.routes.js';
+import bannerRouter from './routes/banner.routes.js';
 import { cancelOverdueBookings } from './controllers/orderDetail.controllers.js';
 
 dotenv.config(); // Đọc file .env
@@ -65,6 +66,7 @@ app.use('/api/v1', paymentRouter);
 app.use('/api/v1', orderDetailRouter);
 app.use('/api/v1', blogRouter);
 app.use('/api/v1', blogCategoryRouter);
+app.use('/api/v1', bannerRouter);
 app.use('/api/v1', revenueRouter);
 
 app.use('/api/v1', contactRouter);

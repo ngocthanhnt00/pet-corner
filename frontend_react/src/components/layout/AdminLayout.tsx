@@ -26,6 +26,10 @@ import {
   HomeOutlined,
   DollarOutlined,
   FormOutlined,
+  PictureOutlined,
+  ReadOutlined,
+  CarOutlined,
+  CreditCardOutlined,
 } from "@ant-design/icons";
 import { Outlet, useNavigate } from "react-router-dom";
 import React from "react";
@@ -122,6 +126,30 @@ const AdminLayout = () => {
       path: "/admin/categories",
     },
     {
+      key: "14",
+      icon: <PictureOutlined />,
+      label: "Quản lý banner",
+      path: "/admin/banners",
+    },
+    {
+      key: "15",
+      icon: <ReadOutlined />,
+      label: "Tài liệu giải thích",
+      path: "/docs",
+    },
+    {
+      key: "16",
+      icon: <CarOutlined />,
+      label: "Quản lý vận chuyển",
+      path: "/admin/deliveries",
+    },
+    {
+      key: "17",
+      icon: <CreditCardOutlined />,
+      label: "Quản lý thanh toán",
+      path: "/admin/payment-types",
+    },
+    {
       key: "4",
       icon: <ShoppingOutlined />,
       label: "Quản lý sản phẩm",
@@ -191,7 +219,7 @@ const AdminLayout = () => {
 
   // Danh sách menu cho employee (loại bỏ các menu nhạy cảm)
   const employeeMenuItems = adminMenuItems.filter((item) =>
-    ["1", "9", "3", "4", "5", "6", "7", "10"].includes(item.key)
+    ["1", "9", "3", "4", "5", "6", "7", "10", "14", "15", "16", "17"].includes(item.key)
   );
 
   // Chọn danh sách menu dựa trên vai trò
