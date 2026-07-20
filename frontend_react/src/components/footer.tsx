@@ -43,7 +43,7 @@ export default function Footer() {
           <li className="relative group">
             <a
               className="flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-b from-[#e8434c] to-[#d61114] hover:scale-110 transition-transform duration-200"
-              href="tel:0393153129"
+              href="tel:0853665735"
               rel="nofollow"
               aria-label="phone"
             >
@@ -82,7 +82,7 @@ export default function Footer() {
           <li className="relative group">
             <a
               className="flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-b from-[#3985f7] to-[#1272e8] hover:scale-110 transition-transform duration-200"
-              href="//zalo.me/0393153129"
+              href="//zalo.me/0853665735"
               target="_blank"
               rel="nofollow noreferrer"
               aria-label="zalo"
@@ -186,7 +186,7 @@ export default function Footer() {
           {/* Logo & Hotline */}
           <div className="text-center lg:text-left">
             <img
-              src="/images/icons/logo.jpg"
+              src="/images/logo.jpg"
               alt="PetHeaven Logo"
               width={165}
               height={30}
@@ -199,8 +199,8 @@ export default function Footer() {
             <Space className="mt-4 flex items-center justify-center gap-2 text-xs sm:text-sm lg:justify-start">
               <FaPhoneAlt className="text-black" />
               <Text strong>Hotline:</Text>
-              <a href="tel:0393153129" className="text-[#22A6DF]">
-                0393153129
+              <a href="tel:0853665735" className="text-[#22A6DF]">
+                0853665735
               </a>
             </Space>
           </div>
@@ -281,13 +281,13 @@ export default function Footer() {
                 </Space>
                 <Space>
                   <MdEmail />
-                  <a href="mailto:petheaven73@gmail.com" className="underline">
-                    petheaven73@gmail.com
+                  <a href="mailto:petcorner993@gmail.com" className="underline">
+                    petcorner993@gmail.com
                   </a>
                 </Space>
                 <Space>
                   <FaPhoneAlt />
-                  <Text>0393153129</Text>
+                  <Text>0853665735</Text>
                 </Space>
               </Space>
 

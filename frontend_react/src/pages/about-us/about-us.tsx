@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Layout, Menu, Button, Drawer, Typography, Card } from "antd";
-import { MenuOutlined, TeamOutlined } from "@ant-design/icons";
+import { MenuOutlined, TeamOutlined, UserOutlined } from "@ant-design/icons";
 import { motion } from "framer-motion";
 
 const { Content } = Layout;
@@ -54,11 +54,9 @@ const Introduction = () => {
   );
 
   const teamMembers = [
-    { name: "Thái Thuận", image: "images/about-us/thuan.jpg" },
-    { name: "Ngọc Thanh", image: "images/about-us/thanh.png" },
-    { name: "Văn Quyết", image: "images/about-us/quyt.png" },
-    { name: "Hồng Phước", image: "images/about-us/phuoc.png" },
-    { name: "Lê Nhân", image: "images/about-us/nhan.png" },
+    { name: "Trường" },
+    { name: "Kiên" },
+    { name: "Minh Trí" },
   ];
 
   // Customer testimonials data
@@ -325,7 +323,7 @@ const Introduction = () => {
                 </Paragraph>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-6">
+              <div className="grid grid-cols-3 gap-4 md:gap-6">
                 {teamMembers.map((member, index) => (
                   <motion.div
                     key={index}
@@ -343,12 +341,8 @@ const Introduction = () => {
                           : '5px 5px 15px rgba(0,0,0,0.1), -5px -5px 15px rgba(255,255,255,0.7)'
                       }}
                     >
-                      <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden">
-                        <img 
-                          src={member.image} 
-                          alt={member.name} 
-                          className="w-full h-full object-cover"
-                        />
+                      <div className={`w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden flex items-center justify-center ${darkMode ? 'bg-gray-600' : 'bg-gray-100'}`}>
+                        <UserOutlined className={`text-4xl md:text-5xl ${darkMode ? 'text-gray-300' : 'text-gray-400'}`} />
                       </div>
                     </motion.div>
                     <h3 className={`text-center ${darkMode ? 'text-blue-300' : 'text-blue-500'} font-medium text-lg`}>

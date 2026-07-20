@@ -61,12 +61,12 @@ const ContactPage: React.FC = () => {
     {
       icon: <PhoneOutlined className="text-2xl text-blue-500" />,
       title: "Số điện thoại",
-      content: "0393153129",
+      content: "0853665735",
     },
     {
       icon: <MailOutlined className="text-2xl text-blue-500" />,
       title: "Email",
-      content: `petheaven73@gmail.com`,
+      content: `petcorner993@gmail.com`,
     },
     {
       icon: <ClockCircleOutlined className="text-2xl text-blue-500" />,

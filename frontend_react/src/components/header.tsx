@@ -443,7 +443,7 @@ export default function Header() {
         <div className="flex items-center justify-between px-4 py-3 sm:px-[40px] sm:py-4 lg:px-[154px]">
           <a href="/">
             <img
-              src="/images/icons/logo.jpg"
+              src="/images/logo.jpg"
               alt="PetHeaven Logo"
               className="h-[40px] w-auto sm:h-[60px] lg:h-[100px]"
             />
@@ -577,7 +577,7 @@ export default function Header() {
 
           <Space className="whitespace-nowrap text-sm font-bold sm:text-xs lg:text-sm xl:text-base">
             <FaPhoneAlt className="mr-1" />
-            24/7 Hỗ trợ: <span className="ml-1 text-[#22A6DF]">0393153129</span>
+            24/7 Hỗ trợ: <span className="ml-1 text-[#22A6DF]">0853665735</span>
           </Space>
         </nav>
 

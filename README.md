@@ -1,4 +1,4 @@
-# Pet-Heaven
+# Pet-Corner
 
 Chào mừng bạn đến với **Pet-Heaven**! Đây là một dự án thú vị dành cho những người yêu thú cưng. Ứng dụng này có phần backend để quản lý dữ liệu và phần frontend để người dùng tương tác. Hãy cùng bắt đầu nào! 🐾
 
